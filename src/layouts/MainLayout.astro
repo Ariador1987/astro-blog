@@ -36,24 +36,29 @@ const { title = "Articles, stories & tutorials for tech people" } = Astro.props
         />
         <script
             type="module"
+            src="/src/scripts/htmx.js"
+        ></script>
+        <script
+            type="module"
             src="/src/scripts/alpine-init.js"
         ></script>
         <title>{SITE_TITLE} - {title}</title>
     </head>
-    <body class="h-full grid grid-rows-[auto_1fr_auto]">
+    <body
+        class="h-full grid grid-rows-[auto_1fr_auto]"
+        hx-boost="true"
+    >
         <div>
             <NavBar />
 
-            <section class="container mx-auto max-w-7xl mt-10 px-8">
+            <section
+                id="main-content"
+                class="container mx-auto max-w-7xl mt-10 px-8"
+            >
                 <slot />
             </section>
 
             <Footer />
-
-            <script
-                type="module"
-                src="/src/scripts/alpine-init.js"
-            ></script>
         </div>
     </body>
 </html>
