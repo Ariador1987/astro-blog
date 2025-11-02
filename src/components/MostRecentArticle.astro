@@ -30,8 +30,8 @@ const { article } = Astro.props
                 <div class="flex mt-4 justify-center">
                     {
                         article.data.tags.map((tag) => (
-                            <span class="px-2 py-1 border text-white rounded-full text-xs mr-2 uppercase font-semibold">
-                                {tag}
+                            <span class="px-2 py-1 border text-white rounded-full text-xs mr-2 capitalize font-semibold">
+                                #{tag}
                             </span>
                         ))
                     }

@@ -1,5 +1,6 @@
 ---
 import { formatDate } from "../utils"
+import Tags from "./Tags.astro"
 import type { CollectionEntry } from "astro:content"
 
 interface Props {
@@ -27,21 +28,7 @@ const { article } = Astro.props
             <p class="text-gray-600 text-sm mb-4">
                 {formatDate(article.data.pubDate)}
             </p>
-            <div class="flex flex-wrap gap-2">
-                {
-                    article.data.tags.map((tag: string, index: number) => (
-                        <span
-                            class={
-                                index % 2 === 0
-                                    ? "px-2 py-1 bg-green-500 text-white rounded-full text-xs hover:opacity-90 uppercase font-semibold"
-                                    : "px-2 py-1 bg-indigo-500 text-white rounded-full text-xs hover:opacity-90 uppercase font-semibold"
-                            }
-                        >
-                            <a href={"/articles/tag/" + tag}>{tag}</a>
-                        </span>
-                    ))
-                }
-            </div>
+            <Tags tags={article.data.tags} />
         </div>
     </div>
 </div>
