@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from "astro"
+import MainLayout from "../../layouts/MainLayout.astro"
+import { getCollection } from "astro:content"
+import type { CollectionEntry } from "astro:content"
+
+export const getStaticPaths = (async () => {
+    const allBlogArticles: CollectionEntry<"blog">[] =
+        await getCollection("blog")
+
+    return allBlogArticles.map((article) => {
+        console.log("Slug:", article.slug) // Check what this outputs
+        return {
+            params: {
+                slug: article.slug,
+            },
+            props: { article },
+        }
+    })
+}) satisfies GetStaticPaths
+
+const { article } = Astro.props
+---
+
+<MainLayout>
+    <h1>{article.data.title}</h1>
+</MainLayout>

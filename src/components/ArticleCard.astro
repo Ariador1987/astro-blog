@@ -11,7 +11,7 @@ const { article } = Astro.props
 
 <div class="max-w-md mx-auto mt-10">
     <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-        <a href={"/article/" + article.slug}>
+        <a href={"/articles/" + article.slug}>
             <img
                 src={"/images/" + article.data.image}
                 alt="Article Image"
@@ -20,7 +20,7 @@ const { article } = Astro.props
         </a>
         <div class="p-6">
             <h2 class="text-2xl font-semibold mb-2">
-                <a href={"/article/" + article.slug}>
+                <a href={"/articles/" + article.slug}>
                     {article.data.title}
                 </a>
             </h2>
