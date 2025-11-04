@@ -17,7 +17,12 @@ const uniqueTags = [...new Set(tags)]
                     {
                         uniqueTags.map((tag) => (
                             <li class="mb-2">
-                                <a href={"/articles/tag/" + tag}>#{tag}</a>
+                                <a
+                                    href={"/articles/tag/" + tag}
+                                    class="capitalize"
+                                >
+                                    #{tag}
+                                </a>
                             </li>
                         ))
                     }
