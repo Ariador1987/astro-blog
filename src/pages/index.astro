@@ -1,11 +1,10 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro"
-import SearchForm from "../components/SearchForm.astro"
 import { HOMEPAGE_ARTICLE_LIMIT } from "../constants"
 
 import { getCollection, type CollectionEntry } from "astro:content"
 import ArticleCard from "../components/ArticleCard.astro"
-import MostRecentArticle from "../components/MostRecentArticle.astro"
+import { SearchForm, SearchResults, MostRecentArticle } from "../components"
 
 const allBlogArticles: Array<CollectionEntry<"blog">> = (
     await getCollection("blog")
@@ -30,6 +29,8 @@ const [mostRecentArticle, ...otherArticles] = allBlogArticles
         <!-- Most Recent Article -->
         <MostRecentArticle article={mostRecentArticle} />
     </div>
+
+    <SearchResults />
 
     <!-- Main Grid -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -9,6 +9,11 @@
     >
     <div class="relative w-full">
         <input
+            hx-post="/api/search"
+            hx-target="#search-results"
+            hx-trigger="keyup changed delay:500ms"
+            hx-swap="innerHTML"
+            hx-indicator="#search-spinner"
             type="text"
             id="query"
             name="query"

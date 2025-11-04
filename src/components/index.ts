@@ -1,2 +1,6 @@
 export { default as NavBar } from "./NavBar.astro"
 export { default as Footer } from "./Footer.astro"
+export { default as SearchResults } from "./SearchResults.astro"
+export { default as SearchForm } from "./SearchForm.astro"
+export { default as Tags } from "./Tags.astro"
+export { default as MostRecentArticle } from "./MostRecentArticle.astro"
